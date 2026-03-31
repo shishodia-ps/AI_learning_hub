@@ -1,14 +1,6 @@
-node_modules/
-dist/
-*.exe
-*.blockmap
-*.yaml
-js/new_topics_*.js
-js/new_questions_*.js
-js/merge*.js
-js/fix*.js
-js/cca_domain*.js
-js/cca_topics_*.js
-js/deep_*.js
-js/final_*.js
-js/_deploy_section.js
+# Ignore everything
+*
+
+# Except these files
+!.gitignore
+!README.md

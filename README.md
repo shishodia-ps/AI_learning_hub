@@ -56,35 +56,11 @@ Built with Electron, it works on **Windows** with no internet required after ins
 ### Windows
 
 1. Go to [Releases](https://github.com/shishodia-ps/AI_learning_hub/releases)
-2. Download `AI-Engineer-Hub-Setup.exe`
-3. Run the installer
+2. Download **`AI-Engineer-Hub-Setup.exe`**
+3. Run the installer (no admin required)
 4. Launch from Desktop or Start Menu
 
-### Build from Source
-
-```bash
-# Clone the repo
-git clone https://github.com/shishodia-ps/AI_learning_hub.git
-cd AI_learning_hub
-
-# Install dependencies
-npm install
-
-# Run in development
-npm start
-
-# Build installer
-npm run build
-```
-
----
-
-## Tech Stack
-
-- **Electron** — Cross-platform desktop app
-- **Vanilla JS** — Zero framework dependencies, fast and lightweight
-- **NSIS** — Windows installer
-- **Pure CSS** — Dark/Light theme, responsive, glassmorphism effects
+> **Note:** This is a closed-source application distributed as a free installer. Source code is not publicly available.
 
 ---
 
@@ -186,20 +162,9 @@ Fine-Tuning & Alignment, Inference & Serving, Structured Output & Pydantic, Lang
 
 ---
 
-## Contributing
-
-Contributions are welcome! If you'd like to add topics, improve questions, or fix bugs:
-
-1. Fork the repo
-2. Create a branch (`git checkout -b feature/new-topics`)
-3. Commit changes
-4. Open a Pull Request
-
----
-
 ## License
 
-MIT License — free to use, modify, and distribute.
+This application is free to download and use. Source code is not open-source.
 
 ---
 
