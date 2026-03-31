@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineer Hub — 524 Topics · 1650 Questions</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">AI Engineer Hub</span>
+            </div>
+            <button id="sidebar-close" class="sidebar-close">&times;</button>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-page="home">
+                <span class="nav-icon">🏠</span> Home
+            </a>
+            <a href="#" class="nav-item" data-page="topics">
+                <span class="nav-icon">📚</span> Topics <span class="badge" id="topic-count">524</span>
+            </a>
+            <a href="#" class="nav-item" data-page="quiz">
+                <span class="nav-icon">🧠</span> Quiz Mode <span class="badge" id="question-count">1650</span>
+            </a>
+            <a href="#" class="nav-item" data-page="progress">
+                <span class="nav-icon">📊</span> Progress
+            </a>
+            <a href="#" class="nav-item" data-page="roadmap">
+                <span class="nav-icon">🗺️</span> Roadmap
+            </a>
+            <a href="#" class="nav-item" data-page="cca-exam">
+                <span class="nav-icon">🎓</span> CCA Exam <span class="badge cca-badge">150</span>
+            </a>
+            <a href="#" class="nav-item" data-page="notes">
+                <span class="nav-icon">📝</span> My Notes <span class="badge" id="notes-count">0</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="stats-mini">
+                <div><span id="topics-read-count">0</span> topics read</div>
+                <div><span id="quiz-score-mini">0</span>% quiz score</div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <button id="sidebar-toggle" class="menu-btn">☰</button>
+            <div class="search-container">
+                <input type="text" id="global-search" placeholder="Search topics, questions, categories..." autocomplete="off">
+                <div id="search-results" class="search-dropdown"></div>
+            </div>
+            <div class="topbar-actions">
+                <button id="theme-toggle" class="theme-btn" title="Toggle theme">🌙</button>
+                <button id="reset-progress" class="reset-btn" title="Reset progress">↺</button>
+            </div>
+        </header>
+
+        <!-- Page: Home -->
+        <section id="page-home" class="page active">
+            <div class="hero">
+                <h1>Master AI Engineering</h1>
+                <p class="hero-sub">524 topics · 1650 questions · 45 categories · Everything you need to become a production AI engineer</p>
+                <div class="hero-stats">
+                    <div class="stat-card">
+                        <div class="stat-number" id="home-topics">524</div>
+                        <div class="stat-label">Topics</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="home-categories">45</div>
+                        <div class="stat-label">Categories</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="home-questions">1650</div>
+                        <div class="stat-label">Questions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="home-progress">0%</div>
+                        <div class="stat-label">Complete</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="categories-grid" id="home-categories-grid">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Page: Topics -->
+        <section id="page-topics" class="page">
+            <div class="page-header">
+                <h2>All Topics</h2>
+                <div class="filter-bar">
+                    <select id="category-filter">
+                        <option value="all">All Categories</option>
+                    </select>
+                    <select id="difficulty-filter">
+                        <option value="all">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                    <select id="status-filter">
+                        <option value="all">All Status</option>
+                        <option value="unread">Unread</option>
+                        <option value="read">Read</option>
+                    </select>
+                </div>
+            </div>
+            <div class="topics-list" id="topics-list">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Page: Topic Detail -->
+        <section id="page-topic-detail" class="page">
+            <div class="topic-detail" id="topic-detail-content">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Page: Quiz -->
+        <section id="page-quiz" class="page">
+            <div class="quiz-setup" id="quiz-setup">
+                <h2>Quiz Mode</h2>
+                <p>Test your knowledge across all AI engineering topics</p>
+                <div class="quiz-options">
+                    <div class="quiz-option-group">
+                        <label>Category</label>
+                        <select id="quiz-category">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="quiz-option-group">
+                        <label>Difficulty</label>
+                        <select id="quiz-difficulty">
+                            <option value="all">All Levels</option>
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div class="quiz-option-group">
+                        <label>Number of Questions</label>
+                        <select id="quiz-count">
+                            <option value="10">10 Questions</option>
+                            <option value="25">25 Questions</option>
+                            <option value="50">50 Questions</option>
+                            <option value="100">100 Questions</option>
+                            <option value="all">All Questions</option>
+                        </select>
+                    </div>
+                    <div class="quiz-option-group">
+                        <label>Mode</label>
+                        <select id="quiz-mode">
+                            <option value="practice">Practice (show answers)</option>
+                            <option value="exam">Exam (score at end)</option>
+                            <option value="missed">Missed Questions Only</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="start-quiz" class="btn-primary btn-large">Start Quiz</button>
+            </div>
+
+            <div class="quiz-active" id="quiz-active" style="display:none;">
+                <div class="quiz-header">
+                    <div class="quiz-progress-bar">
+                        <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+                    </div>
+                    <div class="quiz-meta">
+                        <span id="quiz-current">1</span> / <span id="quiz-total">10</span>
+                        <span class="quiz-score-live">Score: <span id="quiz-score-live">0</span></span>
+                        <span class="quiz-timer" id="quiz-timer">00:00</span>
+                    </div>
+                </div>
+                <div class="quiz-question-card" id="quiz-question-card">
+                    <div class="quiz-category-tag" id="quiz-q-category"></div>
+                    <div class="quiz-difficulty-tag" id="quiz-q-difficulty"></div>
+                    <h3 id="quiz-q-text"></h3>
+                    <div class="quiz-options-list" id="quiz-options-list"></div>
+                    <div class="quiz-explanation" id="quiz-explanation" style="display:none;">
+                        <h4>Explanation</h4>
+                        <p id="quiz-explanation-text"></p>
+                    </div>
+                </div>
+                <div class="quiz-actions">
+                    <button id="quiz-prev" class="btn-secondary" disabled>← Previous</button>
+                    <button id="quiz-next" class="btn-primary">Next →</button>
+                    <button id="quiz-finish" class="btn-primary" style="display:none;">Finish Quiz</button>
+                </div>
+            </div>
+
+            <div class="quiz-results" id="quiz-results" style="display:none;">
+                <h2>Quiz Results</h2>
+                <div class="results-summary">
+                    <div class="result-circle">
+                        <svg viewBox="0 0 120 120">
+                            <circle cx="60" cy="60" r="54" class="result-bg"/>
+                            <circle cx="60" cy="60" r="54" class="result-fill" id="result-circle-fill"/>
+                        </svg>
+                        <div class="result-percent" id="result-percent">0%</div>
+                    </div>
+                    <div class="result-stats">
+                        <div><strong id="result-correct">0</strong> correct</div>
+                        <div><strong id="result-wrong">0</strong> wrong</div>
+                        <div><strong id="result-time">0:00</strong> time</div>
+                    </div>
+                </div>
+                <div class="result-breakdown" id="result-breakdown"></div>
+                <div class="result-actions">
+                    <button id="quiz-retry" class="btn-primary">Try Again</button>
+                    <button id="quiz-review" class="btn-secondary">Review Answers</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page: Progress -->
+        <section id="page-progress" class="page">
+            <h2>Your Progress</h2>
+            <div class="progress-overview">
+                <div class="progress-card">
+                    <h3>Topics Read</h3>
+                    <div class="progress-ring-container">
+                        <svg viewBox="0 0 120 120" class="progress-ring">
+                            <circle cx="60" cy="60" r="54" class="ring-bg"/>
+                            <circle cx="60" cy="60" r="54" class="ring-fill" id="topics-ring"/>
+                        </svg>
+                        <div class="ring-text" id="topics-ring-text">0%</div>
+                    </div>
+                    <p><span id="progress-topics-read">0</span> / <span id="progress-topics-total">524</span></p>
+                </div>
+                <div class="progress-card">
+                    <h3>Quiz Score</h3>
+                    <div class="progress-ring-container">
+                        <svg viewBox="0 0 120 120" class="progress-ring">
+                            <circle cx="60" cy="60" r="54" class="ring-bg"/>
+                            <circle cx="60" cy="60" r="54" class="ring-fill" id="quiz-ring"/>
+                        </svg>
+                        <div class="ring-text" id="quiz-ring-text">0%</div>
+                    </div>
+                    <p><span id="progress-correct">0</span> / <span id="progress-attempted">0</span> correct</p>
+                </div>
+                <div class="progress-card">
+                    <h3>Categories</h3>
+                    <div class="progress-ring-container">
+                        <svg viewBox="0 0 120 120" class="progress-ring">
+                            <circle cx="60" cy="60" r="54" class="ring-bg"/>
+                            <circle cx="60" cy="60" r="54" class="ring-fill" id="cats-ring"/>
+                        </svg>
+                        <div class="ring-text" id="cats-ring-text">0%</div>
+                    </div>
+                    <p><span id="progress-cats-done">0</span> / <span id="progress-cats-total">30</span> completed</p>
+                </div>
+            </div>
+            <h3>Category Breakdown</h3>
+            <div class="category-progress-list" id="category-progress-list">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Page: Roadmap -->
+        <section id="page-roadmap" class="page">
+            <h2>AI Engineer Roadmap</h2>
+            <p class="roadmap-intro">Follow this structured path from beginner to production AI engineer</p>
+            <div class="roadmap-timeline" id="roadmap-timeline">
+                <!-- Dynamically populated -->
+            </div>
+        </section>
+
+        <!-- Page: CCA Exam Prep -->
+        <section id="page-cca-exam" class="page">
+            <div class="cca-header">
+                <h2>🎓 Claude Certified Architect — Foundations</h2>
+                <p class="cca-subtitle">60 questions · 120 minutes · 720/1000 to pass · Scenario-based</p>
+                <div class="cca-domain-weights">
+                    <span class="cca-weight">D1: Agentic Architecture <strong>27%</strong></span>
+                    <span class="cca-weight">D2: Tool Design & MCP <strong>18%</strong></span>
+                    <span class="cca-weight">D3: Claude Code Config <strong>20%</strong></span>
+                    <span class="cca-weight">D4: Prompt Engineering <strong>20%</strong></span>
+                    <span class="cca-weight">D5: Context & Reliability <strong>15%</strong></span>
+                </div>
+            </div>
+
+            <!-- CCA Tab Navigation -->
+            <div class="cca-tabs">
+                <button class="cca-tab active" data-cca-tab="study" onclick="window.AEH.ccaTab('study')">📚 Study Material (20 Topics)</button>
+                <button class="cca-tab" data-cca-tab="practice" onclick="window.AEH.ccaTab('practice')">🧠 Practice Exam (150 Questions)</button>
+                <button class="cca-tab" data-cca-tab="progress" onclick="window.AEH.ccaTab('progress')">📊 Exam Readiness</button>
+            </div>
+
+            <!-- Study Tab -->
+            <div class="cca-panel active" id="cca-study-panel">
+                <div class="cca-domain-filter">
+                    <button class="cca-domain-btn active" data-domain="all" onclick="window.AEH.ccaFilterDomain('all')">All Domains</button>
+                    <button class="cca-domain-btn" data-domain="1" onclick="window.AEH.ccaFilterDomain('1')">D1: Agentic (27%)</button>
+                    <button class="cca-domain-btn" data-domain="2" onclick="window.AEH.ccaFilterDomain('2')">D2: Tools & MCP (18%)</button>
+                    <button class="cca-domain-btn" data-domain="3" onclick="window.AEH.ccaFilterDomain('3')">D3: Claude Code (20%)</button>
+                    <button class="cca-domain-btn" data-domain="4" onclick="window.AEH.ccaFilterDomain('4')">D4: Prompts (20%)</button>
+                    <button class="cca-domain-btn" data-domain="5" onclick="window.AEH.ccaFilterDomain('5')">D5: Context (15%)</button>
+                </div>
+                <div class="cca-topics-list" id="cca-topics-list"></div>
+            </div>
+
+            <!-- Practice Tab -->
+            <div class="cca-panel" id="cca-practice-panel">
+                <div class="cca-practice-setup" id="cca-practice-setup">
+                    <div class="cca-practice-options">
+                        <div class="quiz-option-group">
+                            <label>Domain</label>
+                            <select id="cca-domain-select">
+                                <option value="all">All Domains (150 Q)</option>
+                                <option value="1">D1: Agentic Architecture (40 Q)</option>
+                                <option value="2">D2: Tool Design & MCP (27 Q)</option>
+                                <option value="3">D3: Claude Code Config (30 Q)</option>
+                                <option value="4">D4: Prompt Engineering (30 Q)</option>
+                                <option value="5">D5: Context & Reliability (23 Q)</option>
+                            </select>
+                        </div>
+                        <div class="quiz-option-group">
+                            <label>Questions</label>
+                            <select id="cca-count-select">
+                                <option value="20">20 Questions</option>
+                                <option value="40">40 Questions</option>
+                                <option value="60">60 (Simulates Real Exam)</option>
+                                <option value="all">All Questions</option>
+                            </select>
+                        </div>
+                        <div class="quiz-option-group">
+                            <label>Mode</label>
+                            <select id="cca-mode-select">
+                                <option value="practice">Practice (show answers)</option>
+                                <option value="exam">Exam Simulation (score at end)</option>
+                                <option value="missed">Missed Questions Only</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-large" onclick="window.AEH.startCCAQuiz()">Start CCA Practice</button>
+                </div>
+                <div id="cca-quiz-active" style="display:none;">
+                    <div class="quiz-header">
+                        <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="cca-progress-fill"></div></div>
+                        <div class="quiz-meta">
+                            <span id="cca-q-current">1</span> / <span id="cca-q-total">60</span>
+                            <span class="quiz-score-live">Score: <span id="cca-score-live">0</span></span>
+                            <span class="quiz-timer" id="cca-timer">00:00</span>
+                        </div>
+                    </div>
+                    <div class="quiz-question-card" id="cca-question-card">
+                        <div class="cca-q-domain-tag" id="cca-q-domain"></div>
+                        <h3 id="cca-q-text"></h3>
+                        <div class="quiz-options-list" id="cca-options-list"></div>
+                        <div class="quiz-explanation" id="cca-explanation" style="display:none;">
+                            <h4>Explanation</h4>
+                            <p id="cca-explanation-text"></p>
+                        </div>
+                    </div>
+                    <div class="quiz-actions">
+                        <button id="cca-prev" class="btn-secondary" disabled onclick="window.AEH.ccaNav(-1)">← Previous</button>
+                        <button id="cca-next" class="btn-primary" onclick="window.AEH.ccaNav(1)">Next →</button>
+                        <button id="cca-finish" class="btn-primary" style="display:none;" onclick="window.AEH.finishCCA()">Finish Exam</button>
+                    </div>
+                </div>
+                <div id="cca-results" style="display:none;">
+                    <div class="cca-results-card">
+                        <h2 id="cca-result-title">Exam Results</h2>
+                        <div class="results-summary">
+                            <div class="result-circle">
+                                <svg viewBox="0 0 120 120">
+                                    <circle cx="60" cy="60" r="54" class="result-bg"/>
+                                    <circle cx="60" cy="60" r="54" class="result-fill" id="cca-result-circle"/>
+                                </svg>
+                                <div class="result-percent" id="cca-result-percent">0%</div>
+                            </div>
+                            <div class="result-stats">
+                                <div><strong id="cca-result-correct">0</strong> correct</div>
+                                <div><strong id="cca-result-wrong">0</strong> wrong</div>
+                                <div><strong id="cca-result-time">0:00</strong> time</div>
+                                <div class="cca-pass-fail" id="cca-pass-fail">—</div>
+                            </div>
+                        </div>
+                        <h3>Domain Breakdown</h3>
+                        <div id="cca-domain-breakdown" class="cca-domain-breakdown"></div>
+                        <div class="result-actions">
+                            <button class="btn-primary" onclick="window.AEH.ccaTab('practice'); document.getElementById('cca-results').style.display='none'; document.getElementById('cca-practice-setup').style.display='';">Try Again</button>
+                            <button class="btn-secondary" onclick="window.AEH.reviewCCA()">Review Answers</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Tab -->
+            <div class="cca-panel" id="cca-progress-panel">
+                <div id="cca-readiness-content"></div>
+            </div>
+        </section>
+
+        <!-- Page: Notes -->
+        <section id="page-notes" class="page">
+            <div class="notes-header">
+                <h2>📝 My Notes & Wishlist</h2>
+                <p class="notes-intro">Jot down topics you want to learn deeper, gaps you found, or ideas for new content. Come back to your coding environment and ask Claude to add them!</p>
+            </div>
+
+            <!-- Add Note Form -->
+            <div class="note-form-card">
+                <div class="note-form-row">
+                    <input type="text" id="note-title" placeholder="Topic or concept (e.g. BM25 Search Algorithm)" class="note-input" />
+                    <select id="note-type" class="note-select">
+                        <option value="topic-request">📚 Topic Request</option>
+                        <option value="deep-dive">🔍 Need Deeper Explanation</option>
+                        <option value="question-idea">❓ Question Idea</option>
+                        <option value="personal-note">💡 Personal Note</option>
+                        <option value="bug-fix">🐛 Something Wrong</option>
+                    </select>
+                </div>
+                <textarea id="note-body" placeholder="Details — what specifically do you want covered? Any links or references?" class="note-textarea" rows="3"></textarea>
+                <div class="note-form-actions">
+                    <select id="note-category" class="note-select">
+                        <option value="">Any Category</option>
+                    </select>
+                    <select id="note-priority" class="note-select">
+                        <option value="normal">Normal Priority</option>
+                        <option value="high">🔥 High Priority</option>
+                        <option value="low">Low Priority</option>
+                    </select>
+                    <button id="add-note-btn" class="btn-primary" onclick="AEH.addNote()">+ Add Note</button>
+                </div>
+            </div>
+
+            <!-- Notes Filter -->
+            <div class="notes-filter-bar">
+                <div class="notes-stats">
+                    <span id="notes-total">0</span> notes · <span id="notes-pending">0</span> pending · <span id="notes-done">0</span> done
+                </div>
+                <div class="notes-filters">
+                    <button class="filter-chip active" data-filter="all" onclick="AEH.filterNotes('all')">All</button>
+                    <button class="filter-chip" data-filter="pending" onclick="AEH.filterNotes('pending')">Pending</button>
+                    <button class="filter-chip" data-filter="done" onclick="AEH.filterNotes('done')">Done</button>
+                    <button class="filter-chip" data-filter="high" onclick="AEH.filterNotes('high')">🔥 High</button>
+                </div>
+                <button class="btn-secondary" id="export-notes-btn" onclick="AEH.exportNotes()">📋 Export for Claude</button>
+            </div>
+
+            <!-- Notes List -->
+            <div id="notes-list" class="notes-list">
+                <!-- Dynamically populated -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="notes-empty" class="notes-empty">
+                <div class="empty-icon">📝</div>
+                <h3>No notes yet</h3>
+                <p>As you study, add topics you want deeper coverage on, questions you think of, or anything you want to remember.</p>
+                <p class="empty-hint">Tip: When you're ready, click "Export for Claude" and paste it in your coding environment — Claude will add the topics for you!</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/topics.js"></script>
+    <script src="js/questions.js"></script>
+    <script src="js/cca_topics.js"></script>
+    <script src="js/cca_questions.js"></script>
+    <script src="js/app.js"></script>
+    <!-- Data: 524 topics across 45 categories, 1650 questions -->
+</body>
+</html>
